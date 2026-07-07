@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Notes</title>
+</head>
+<body>
+  <h1>Notes of <%= targetUser.userName %></h1>
+  <% if(notes.length === 0) { %>
+    <p>No notes found for this user.</p>
+  <% } else { %>
+    <ul>
+      <% notes.forEach(function(note) { %>
+        <li>
+          <strong><%= note.title %></strong> - <%= note.content %>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+  <a href="/admin/view-users">Back to Users</a>
+</body>
+</html>

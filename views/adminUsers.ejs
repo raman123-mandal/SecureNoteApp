@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Users</title>
+</head>
+<body>
+  <h1>Admin Users</h1>
+  <p>Welcome, <%= user.userName %>!</p>
+  <h2>All Users:</h2>
+  <ul>
+    <% users.forEach(function(u) { %>
+      <li>
+        <%= u.userName %> - <%= u.email %> -role- <%= u.role %>
+        <a href="/admin/user-notes/<%= u._id %>">View Notes</a>
+        <form method="POST" action="/admin/delete-user/<%= u._id %>" style="display:inline">
+          <button type="submit">Delete</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+</body>
+</html>

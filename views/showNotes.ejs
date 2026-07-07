@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes</title>
+</head>
+<body>
+  <h1>My Notes</h1>
+  <p>Hello, <%= user.email %>!</p>
+  <% if(notes.length === 0) { %>
+    <p>No notes found. <a href="/notes">Create one</a></p>
+  <% } else { %>
+    <% notes.forEach(note => { %>
+      <div>
+        <h3><%= note.title %></h3>
+        <p><%= note.content %></p>
+        <a href="/notes/edit/<%= note._id %>">Edit</a>
+        <form method="POST" action="/notes/delete/<%= note._id %>" style="display:inline">
+          <button type="submit">Delete Note</button>
+        </form>
+      </div>
+    <% }) %>
+  <% } %>
+  <a href="/notes">Create New Note</a><br/>
+  <a href="/dashboard">Back to Dashboard</a>
+  <form method="POST" action="/logout">
+    <button type="submit">Logout</button>
+  </form>
+</body>
+</html>
